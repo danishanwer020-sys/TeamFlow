@@ -202,15 +202,29 @@ npm run build
 
 ## 📸 Application Screenshots
 
-Screenshots will be added soon.
+### 🔐 Login Page
+![Login Page](screenshots/LoginPage.png)
 
-- Authentication page
-- Dashboard
-- Project management
-- Task management
-- Team members
-- Dark mode
-- Settings
+### 📝 Signup Page
+![Signup Page](screenshots/SignUpPage.png)
+
+### 📊 Dashboard — Dark Mode
+![Dark Dashboard](screenshots/dashboard.png)
+
+### ☀️ Dashboard — Light Mode
+![Light Dashboard](screenshots/light_mode.png)
+
+### 📁 Project Management
+![Projects](screenshots/Projects.png)
+
+### 📋 Task Management
+![Tasks](screenshots/Tasks.png)
+
+### 👥 Team Members
+![Team Members](screenshots/Members.png)
+
+### ⚙️ Settings
+![Settings](screenshots/Setting.png)
 
 ## 🌐 Live Demo
 
