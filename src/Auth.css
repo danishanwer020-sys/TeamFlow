@@ -1,0 +1,1003 @@
+/* ==========================================
+   TEAMFLOW - PREMIUM AUTHENTICATION UI
+   ========================================== */
+
+.auth-page {
+  --auth-primary: #5145cd;
+  --auth-text: #111827;
+  --auth-muted: #64748b;
+  --auth-border: #e2e8f0;
+
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+
+  background: #f8fafc;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.auth-page,
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+.auth-page button,
+.auth-page input {
+  font-family: inherit;
+}
+
+/* ==========================================
+   LEFT BRANDING SECTION
+   ========================================== */
+
+.auth-brand {
+  position: relative;
+  isolation: isolate;
+
+  width: 46%;
+  height: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+
+  padding: 35px clamp(30px, 4.5vw, 75px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      #6366f140,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 10% 90%,
+      #4f46e540,
+      transparent 50%
+    ),
+    linear-gradient(
+      145deg,
+      #080f20,
+      #172554,
+      #312e81
+    );
+
+  color: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #6366f1 transparent;
+}
+
+.auth-brand > * {
+  flex-shrink: 0;
+}
+
+/* Decorative Background */
+
+.auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      #ffffff08 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #ffffff08 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.auth-brand::after {
+  content: "";
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  right: -220px;
+  bottom: -200px;
+
+  border-radius: 50%;
+  border: 65px solid #818cf810;
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==========================================
+   TEAMFLOW LOGO
+   ========================================== */
+
+.auth-brand h1 {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 0 40px;
+
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.auth-brand h1::before {
+  content: "T";
+
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #a78bfa
+  );
+
+  color: #ffffff;
+  border-radius: 12px;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  box-shadow: 0 5px 20px #6366f140;
+}
+
+/* ==========================================
+   BRANDING HEADING
+   ========================================== */
+
+.auth-brand h2 {
+  position: relative;
+
+  max-width: 520px;
+
+  margin: 0 0 20px;
+
+  font-size: clamp(32px, 3.5vw, 50px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #c7d2fe
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.auth-brand > p {
+  position: relative;
+
+  max-width: 450px;
+
+  color: #b9c5df;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  margin: 0 0 26px;
+}
+
+/* ==========================================
+   FEATURE CARDS
+   ========================================== */
+
+.auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  max-width: 460px;
+}
+
+.auth-features p {
+  position: relative;
+
+  margin: 0;
+  padding: 13px 17px;
+
+  background: #ffffff08;
+  border: 1px solid #ffffff15;
+  border-radius: 10px;
+
+  color: #e0e7ff;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.auth-features p:hover {
+  background: #ffffff12;
+  border-color: #818cf860;
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   BRANDING FOOTER
+   ========================================== */
+
+.auth-footer {
+  margin-top: auto;
+  padding-top: 28px;
+
+  color: #a5b4d0;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   RIGHT LOGIN SECTION
+   ========================================== */
+
+.auth-container {
+  flex: 1;
+
+  width: 0;
+  min-width: 0;
+
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 40px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #eef2ff,
+      transparent 55%
+    ),
+    #f8fafc;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c7d2fe transparent;
+}
+
+/* ==========================================
+   LOGIN CARD
+   ========================================== */
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+
+  flex-shrink: 0;
+
+  margin: auto 0;
+  padding: 38px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e7ec;
+  border-radius: 24px;
+
+  box-shadow:
+    0 4px 8px rgba(15, 23, 42, 0.02),
+    0 20px 60px rgba(15, 23, 42, 0.07);
+
+  animation: authFadeIn 0.4s ease-out;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   LOGIN HEADING
+   ========================================== */
+
+.auth-card h2 {
+  margin: 0 0 10px;
+
+  color: var(--auth-text);
+
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.25;
+}
+
+.auth-subtitle {
+  margin: 0 0 28px;
+
+  color: var(--auth-muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   FORM AND INPUT FIELDS
+   ========================================== */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+
+  width: 100%;
+  margin: 0;
+}
+
+.auth-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 100%;
+}
+
+.auth-input-group label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-input-group input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+
+  margin: 0;
+  padding: 13px 16px;
+
+  background: #f9fafb;
+
+  border: 1px solid #d9e0ea;
+  border-radius: 10px;
+
+  font-size: 14px;
+  color: var(--auth-text);
+
+  outline: none;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.auth-input-group input::placeholder {
+  color: #8492a6;
+  font-weight: 400;
+}
+
+.auth-input-group input:hover:not(:disabled) {
+  border-color: #a5b4fc;
+}
+
+.auth-input-group input:focus {
+  background: #ffffff;
+  border-color: #6366f1;
+
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.auth-input-group input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   PASSWORD FIELD
+   ========================================== */
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.auth-input-group .password-wrapper input {
+  padding-right: 85px;
+}
+
+.show-password {
+  position: absolute;
+
+  top: 50%;
+  right: 10px;
+
+  transform: translateY(-50%);
+
+  width: auto;
+  margin: 0;
+  padding: 7px 10px;
+
+  background: #eef2ff;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  color: #4338ca;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.show-password:hover:not(:disabled) {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+/* ==========================================
+   FORGOT PASSWORD
+   ========================================== */
+
+.forgot-password {
+  display: block;
+  align-self: flex-end;
+
+  width: auto;
+  margin: 0 0 0 auto;
+  padding: 4px 0;
+
+  background: transparent;
+  border: none;
+
+  color: #5145cd;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.auth-card form .forgot-password {
+  margin-top: -7px;
+  margin-bottom: -6px;
+}
+
+.forgot-password:hover:not(:disabled) {
+  color: #312e81;
+  text-decoration: underline;
+}
+
+/* Back to Login Button */
+
+.auth-card > .forgot-password {
+  margin: 24px auto 0;
+  padding: 11px 20px;
+
+  border-radius: 8px;
+
+  background: #eef2ff;
+  color: #4338ca;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.auth-card > .forgot-password:hover:not(:disabled) {
+  background: #4338ca;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ==========================================
+   LOGIN AND SIGNUP BUTTON
+   ========================================== */
+
+.auth-submit {
+  width: 100%;
+  min-height: 52px;
+
+  margin-top: 5px;
+  padding: 14px 20px;
+
+  background: linear-gradient(
+    110deg,
+    #5145cd,
+    #6366f1
+  );
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+  user-select: none;
+
+  box-shadow:
+    0 5px 15px rgba(79, 70, 229, 0.2);
+
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: linear-gradient(
+    110deg,
+    #4338ca,
+    #5145cd
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 9px 22px rgba(79, 70, 229, 0.3);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.auth-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+   LOGIN / SIGNUP SWITCH
+   ========================================== */
+
+.auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 25px;
+  padding-top: 22px;
+
+  border-top: 1px solid #e4e7ec;
+
+  color: #64748b;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.auth-switch button {
+  width: auto;
+  margin: 0;
+  padding: 4px 2px;
+
+  background: transparent;
+  border: none;
+
+  color: #5145cd;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.auth-switch button:hover:not(:disabled) {
+  color: #312e81;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   ERROR AND SUCCESS MESSAGES
+   ========================================== */
+
+.auth-error,
+.auth-success {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.auth-error {
+  background: #fff1f2;
+
+  border: 1px solid #fecdd3;
+  border-left: 4px solid #e11d48;
+
+  color: #be123c;
+}
+
+.auth-success {
+  background: #ecfdf5;
+
+  border: 1px solid #a7f3d0;
+  border-left: 4px solid #10b981;
+
+  color: #047857;
+}
+
+/* ==========================================
+   AUTHENTICATION LOADING SCREEN
+   ========================================== */
+
+.auth-loading {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #eef2ff,
+      #f8fafc 65%
+    );
+
+  color: #111827;
+
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.auth-loading h2 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+
+  margin: 20px 0 6px;
+}
+
+.auth-loading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.auth-spinner {
+  width: 48px;
+  height: 48px;
+
+  border: 4px solid #e0e7ff;
+  border-top-color: #5145cd;
+  border-right-color: #818cf8;
+  border-radius: 50%;
+
+  animation: authSpin 0.8s linear infinite;
+}
+
+@keyframes authSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+.auth-page button:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   CUSTOM SCROLLBARS
+   ========================================== */
+
+.auth-container::-webkit-scrollbar,
+.auth-brand::-webkit-scrollbar {
+  width: 6px;
+}
+
+.auth-container::-webkit-scrollbar-track,
+.auth-brand::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.auth-container::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 20px;
+}
+
+.auth-brand::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 20px;
+}
+
+/* ==========================================
+   TABLET AND SMALL LAPTOP SCREENS
+   ========================================== */
+
+@media (max-width: 1100px) {
+  .auth-brand {
+    width: 44%;
+    padding: 30px 35px;
+  }
+
+  .auth-brand h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .auth-brand h2 {
+    font-size: 38px;
+  }
+
+  .auth-container {
+    padding: 30px;
+  }
+
+  .auth-card {
+    padding: 32px;
+  }
+}
+
+/* ==========================================
+   SHORT LAPTOP SCREENS
+   ========================================== */
+
+@media (min-width: 769px) and (max-height: 850px) {
+  .auth-brand {
+    padding-top: 25px;
+    padding-bottom: 22px;
+  }
+
+  .auth-brand h1 {
+    font-size: 27px;
+    margin-bottom: 25px;
+  }
+
+  .auth-brand h1::before {
+    width: 38px;
+    height: 38px;
+    font-size: 23px;
+  }
+
+  .auth-brand h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    margin-bottom: 15px;
+  }
+
+  .auth-brand > p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .auth-features {
+    gap: 8px;
+  }
+
+  .auth-features p {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .auth-footer {
+    padding-top: 20px;
+    font-size: 11px;
+  }
+
+  .auth-container {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .auth-card {
+    padding: 30px;
+  }
+
+  .auth-card form {
+    gap: 16px;
+  }
+
+  .auth-subtitle {
+    margin-bottom: 22px;
+  }
+
+  .auth-switch {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+  .auth-page {
+    flex-direction: column;
+
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: visible;
+  }
+
+  .auth-brand {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+
+    padding: 28px;
+
+    overflow: hidden;
+  }
+
+  .auth-brand h1 {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .auth-brand h1::before {
+    width: 37px;
+    height: 37px;
+
+    font-size: 21px;
+    border-radius: 9px;
+  }
+
+  .auth-brand h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+
+  .auth-brand > p {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+
+  .auth-features {
+    display: none;
+  }
+
+  .auth-footer {
+    display: none;
+  }
+
+  .auth-container {
+    width: 100%;
+    height: auto;
+
+    flex: 1;
+
+    padding: 30px 20px;
+
+    overflow: visible;
+  }
+
+  .auth-card {
+    max-width: 480px;
+    margin: auto 0;
+    padding: 30px;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+   ========================================== */
+
+@media (max-width: 480px) {
+  .auth-brand {
+    padding: 24px 20px;
+  }
+
+  .auth-brand h2 {
+    font-size: 27px;
+  }
+
+  .auth-container {
+    padding: 22px 14px;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+    border-radius: 16px;
+  }
+
+  .auth-card h2 {
+    font-size: 27px;
+  }
+
+  .auth-subtitle {
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .auth-card form {
+    gap: 18px;
+  }
+
+  .auth-input-group input {
+    font-size: 16px;
+  }
+
+  .auth-switch {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page *,
+  .auth-page *::before,
+  .auth-page *::after,
+  .auth-spinner {
+    animation: none !important;
+    transition: none !important;
+  }
+}
