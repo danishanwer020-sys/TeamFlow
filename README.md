@@ -228,7 +228,20 @@ npm run build
 
 ## 🌐 Live Demo
 
-Deployment coming soon.
+🚀 [Launch TeamFlow](https://team-flow-seven-gules.vercel.app/)
+
+Create a free account to explore the application.
+
+### Explore the Features
+
+- Interactive dashboard with task analytics
+- Project and task management
+- Team member management
+- Task comments and activity history
+- Subtasks and deadline tracking
+- Light and Dark Mode
+- Cloud backup and restore
+- User authentication and password recovery
 
 ## 🎯 Project Objectives
 
